@@ -1,0 +1,75 @@
+{
+  "manifest_version": 3,
+  "name": "ColorLens",
+  "version": "1.1.0",
+  "description": "See Colors. Understand Everyone. Privacy-first color accessibility tools.",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "ColorLens",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "content_scripts": [
+    {
+      "js": [
+        "assets/index.ts-loader-Cluipgb-.js"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "background": {
+    "service_worker": "service-worker-loader.js",
+    "type": "module"
+  },
+  "commands": {
+    "toggle-colorlens": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
+      "description": "Toggle ColorLens on/off"
+    },
+    "switch-mode": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Switch between Enhance Colors and Simulate Vision"
+    },
+    "reset-tab": {
+      "suggested_key": {
+        "default": "Alt+Shift+X"
+      },
+      "description": "Disable / reset ColorLens in the current tab"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "resources": [
+        "assets/settings-Cemre06C.js",
+        "assets/index.ts-DDoRcBpD.js"
+      ],
+      "use_dynamic_url": false
+    }
+  ]
+}
